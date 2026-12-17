@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VPM Package Catalog</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --card: #111c33;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Yu Gothic UI", "Meiryo UI", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 32px 20px 72px; }
+    .hero {
+      background: rgba(17, 28, 51, 0.92);
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; letter-spacing: -0.01em; color: #f8fafc; }
+    .hero-sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .stats-pill {
+      background: #0b1222; border: 1px solid var(--border-hi); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.85rem; color: #93c5fd; font-weight: 600; white-space: nowrap;
+    }
+    .hero-desc { margin: 0 0 18px; color: #cbd5e1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 8px; border: 1px solid transparent;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn.sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 7px; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.secondary { background: #1e293b; color: var(--text); border-color: var(--border-hi); }
+    .btn.secondary:hover { background: #334155; }
+    .url-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #091020; border: 1px solid var(--border-hi); border-radius: 8px;
+      padding: 10px 14px; overflow-x: auto;
+    }
+    .url-box code { color: #93c5fd; font-size: 0.88rem; white-space: nowrap; }
+    .toolbar {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toolbar-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 280px;
+      background: #091020; color: #f8fafc; border: 1px solid var(--border-hi);
+      border-radius: 8px; padding: 9px 12px; font-size: 0.94rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .sort-select {
+      background: #091020; color: #f8fafc; border: 1px solid var(--border-hi);
+      border-radius: 8px; padding: 9px 12px; font-size: 0.9rem; outline: none;
+    }
+    .result-count { color: var(--muted); font-size: 0.86rem; margin-left: auto; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: #16223a; color: #cbd5e1; border: 1px solid var(--border-hi);
+      border-radius: 999px; padding: 4px 11px; font-size: 0.8rem; cursor: pointer;
+    }
+    .chip:hover { background: #233352; }
+    .chip.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .pkg-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .pkg-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+    .pkg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .pkg-title-wrap { min-width: 0; }
+    .pkg-head h2 { margin: 0 0 3px; font-size: 1.15rem; color: #f8fafc; word-break: break-word; }
+    .pkg-id { color: #93c5fd; font-size: 0.8rem; word-break: break-all; }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .badge {
+      font-size: 0.74rem; padding: 2px 8px; border-radius: 999px;
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155; white-space: nowrap;
+    }
+    .badge.accent { background: #1d4ed8; border-color: #2563eb; color: #fff; font-weight: 700; }
+    .pkg-desc { margin: 0; color: #cbd5e1; font-size: 0.9rem; flex-grow: 1; }
+    .kw-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .kw-pill {
+      font-size: 0.74rem; color: #93c5fd; background: #0f172a;
+      border: 1px solid #1e293b; border-radius: 6px; padding: 1px 7px;
+    }
+    .pkg-meta { font-size: 0.8rem; color: var(--muted); }
+    .pkg-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rel-details { border-top: 1px solid var(--border); padding-top: 8px; }
+    .rel-details summary { cursor: pointer; color: var(--muted); font-size: 0.83rem; }
+    .ver-list { list-style: none; padding: 0; margin: 8px 0 0; max-height: 180px; overflow-y: auto; }
+    .ver-list li {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 5px 0; border-top: 1px solid #1a253b; font-size: 0.84rem;
+    }
+    .rel-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .ver-tag { font-family: monospace; color: #f8fafc; font-weight: 600; }
+    .rel-date { color: var(--muted); font-size: 0.78rem; }
+    .rel-note { color: #cbd5e1; font-size: 0.78rem; }
+    .dl-link { color: #60a5fa; text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .dl-link:hover { text-decoration: underline; }
+    .empty-state {
+      display: none; text-align: center; padding: 36px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--muted);
+    }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: #065f46; color: #ecfdf5;
+      border: 1px solid var(--emerald); padding: 10px 16px; border-radius: 8px;
+      font-weight: 600; font-size: 0.88rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>VPM Package Catalog</h1>
+          <p class="hero-sub">Author: mi00 ・ 最終更新: 2026-12-17</p>
+        </div>
+        <div class="stats-pill">公開パッケージ: 17 件</div>
+      </div>
+      <p class="hero-desc">mi-0698 VPM Package Catalog</p>
+      <div class="actions">
+        <a class="btn primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fvpm-catalog%2Findex.json">全パッケージをまとめて VCC に追加</a>
+        <button class="btn secondary" type="button" onclick="copyText(document.getElementById('repo-url').textContent)">統合 VPM URL をコピー</button>
+        <a class="btn secondary" href="https://github.com/mi-0698/vpm-catalog" target="_blank" rel="noopener">GitHub リポジトリ</a>
+      </div>
+      <div class="url-box">
+        <code id="repo-url">https://mi-0698.github.io/vpm-catalog/index.json</code>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <input id="search-input" class="search-input" type="search" placeholder="パッケージ名・ID・説明・キーワードで検索..." />
+        <select id="sort-select" class="sort-select" aria-label="並び替え">
+          <option value="updated">更新が新しい順</option>
+          <option value="name">名前順 (A→Z)</option>
+          <option value="releases">リリース数順</option>
+        </select>
+        <span id="result-count" class="result-count">表示中: 17 / 17 パッケージ</span>
+      </div>
+      
+    </section>
+
+    <section id="pkg-grid" class="grid">
+      <article class="pkg-card"
+        data-search="unitydiary com.mi-0698.unitydiary  unitydiary "
+        data-keywords=""
+        data-name="unitydiary"
+        data-updated="2026-12-14T10:09:37+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>UnityDiary</h2>
+            <code class="pkg-id">com.mi-0698.unitydiary</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-12-14 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Funitydiary%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/unitydiary/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/unitydiary/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/unitydiary" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/unitydiary/releases/download/v1.0.0/com.mi-0698.unitydiary-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-12-14</span></div><a class="dl-link" href="https://github.com/mi-0698/unitydiary/releases/download/v1.0.0/com.mi-0698.unitydiary-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="nameoverride com.mi-0698.nameoverride  nameoverride "
+        data-keywords=""
+        data-name="nameoverride"
+        data-updated="2026-12-14T10:09:01+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>NameOverride</h2>
+            <code class="pkg-id">com.mi-0698.nameoverride</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-12-14 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fnameoverride%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/nameoverride/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/nameoverride/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/nameoverride" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/nameoverride/releases/download/v1.0.0/com.mi-0698.nameoverride-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-12-14</span></div><a class="dl-link" href="https://github.com/mi-0698/nameoverride/releases/download/v1.0.0/com.mi-0698.nameoverride-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="animationcutter com.mi-0698.animationcutter  animationcutter "
+        data-keywords=""
+        data-name="animationcutter"
+        data-updated="2026-12-14T10:08:28+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AnimationCutter</h2>
+            <code class="pkg-id">com.mi-0698.animationcutter</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-12-14 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fanimationcutter%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/animationcutter/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/animationcutter/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/animationcutter" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/animationcutter/releases/download/v1.0.0/com.mi-0698.animationcutter-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-12-14</span></div><a class="dl-link" href="https://github.com/mi-0698/animationcutter/releases/download/v1.0.0/com.mi-0698.animationcutter-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="avatarposemaker com.mi-0698.avatarposemaker  avatarposemaker "
+        data-keywords=""
+        data-name="avatarposemaker"
+        data-updated="2026-12-14T10:07:49+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AvatarPoseMaker</h2>
+            <code class="pkg-id">com.mi-0698.avatarposemaker</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-12-14 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Favatarposemaker%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/avatarposemaker/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/avatarposemaker/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/avatarposemaker" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/avatarposemaker/releases/download/v1.0.0/com.mi-0698.avatarposemaker-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-12-14</span></div><a class="dl-link" href="https://github.com/mi-0698/avatarposemaker/releases/download/v1.0.0/com.mi-0698.avatarposemaker-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="avcleaner com.mi-0698.avcleaner  avcleaner "
+        data-keywords=""
+        data-name="avcleaner"
+        data-updated="2026-12-14T09:59:27+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AvCleaner</h2>
+            <code class="pkg-id">com.mi-0698.avcleaner</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-12-14 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Favcleaner%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/avcleaner/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/avcleaner/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/avcleaner" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/avcleaner/releases/download/v1.0.0/com.mi-0698.avcleaner-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-12-14</span></div><a class="dl-link" href="https://github.com/mi-0698/avcleaner/releases/download/v1.0.0/com.mi-0698.avcleaner-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="tooldock_manager com.mi-0698.tooldock_manager ツールのリストを作成し、そこから開けるように tooldock_manager "
+        data-keywords=""
+        data-name="tooldock_manager"
+        data-updated="2026-12-14T09:54:42+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>ToolDock_Manager</h2>
+            <code class="pkg-id">com.mi-0698.tooldock_manager</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">ツールのリストを作成し、そこから開けるように</p>
+        
+        <div class="pkg-meta">最終更新: 2026-12-14 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Ftooldock_manager%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/tooldock_manager/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/tooldock_manager/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/tooldock_manager" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/tooldock_manager/releases/download/v1.0.0/com.mi-0698.tooldock_manager-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-12-14</span></div><a class="dl-link" href="https://github.com/mi-0698/tooldock_manager/releases/download/v1.0.0/com.mi-0698.tooldock_manager-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="component_linker com.mi-0698.component_linker  component_linker "
+        data-keywords=""
+        data-name="component_linker"
+        data-updated="2026-11-28T13:19:05+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>Component_Linker</h2>
+            <code class="pkg-id">com.mi-0698.component_linker</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fcomponent_linker%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/component_linker/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/component_linker/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/component_linker" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/component_linker/releases/download/v1.0.0/com.mi-0698.component_linker-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/component_linker/releases/download/v1.0.0/com.mi-0698.component_linker-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="renamer com.mi-0698.renamer  renamer "
+        data-keywords=""
+        data-name="renamer"
+        data-updated="2026-11-28T13:08:43+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>Renamer</h2>
+            <code class="pkg-id">com.mi-0698.renamer</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Frenamer%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/renamer/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/renamer/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/renamer" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/renamer/releases/download/v1.0.0/com.mi-0698.renamer-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/renamer/releases/download/v1.0.0/com.mi-0698.renamer-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="memo com.mi-0698.memo  memo "
+        data-keywords=""
+        data-name="memo"
+        data-updated="2026-11-28T13:08:19+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>memo</h2>
+            <code class="pkg-id">com.mi-0698.memo</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fmemo%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/memo/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/memo/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/memo" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/memo/releases/download/v1.0.0/com.mi-0698.memo-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/memo/releases/download/v1.0.0/com.mi-0698.memo-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="materialbatchreplacer com.mi-0698.materialbatchreplacer  materialbatchreplacer "
+        data-keywords=""
+        data-name="materialbatchreplacer"
+        data-updated="2026-11-28T13:07:55+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>MaterialBatchReplacer</h2>
+            <code class="pkg-id">com.mi-0698.materialbatchreplacer</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fmaterialbatchreplacer%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/materialbatchreplacer/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/materialbatchreplacer/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/materialbatchreplacer" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/materialbatchreplacer/releases/download/v1.0.0/com.mi-0698.materialbatchreplacer-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/materialbatchreplacer/releases/download/v1.0.0/com.mi-0698.materialbatchreplacer-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="batchassetrenamer com.mi-0698.batchassetrenamer  batchassetrenamer "
+        data-keywords=""
+        data-name="batchassetrenamer"
+        data-updated="2026-11-28T13:07:19+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>BatchAssetRenamer</h2>
+            <code class="pkg-id">com.mi-0698.batchassetrenamer</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fbatchassetrenamer%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/batchassetrenamer/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/batchassetrenamer/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/batchassetrenamer" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.0/com.mi-0698.batchassetrenamer-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.0/com.mi-0698.batchassetrenamer-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="avatarperformanceanalyzer com.mi-0698.avatarperformanceanalyzer  avatarperformanceanalyzer "
+        data-keywords=""
+        data-name="avatarperformanceanalyzer"
+        data-updated="2026-11-28T13:05:58+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AvatarPerformanceAnalyzer</h2>
+            <code class="pkg-id">com.mi-0698.avatarperformanceanalyzer</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Favatarperformanceanalyzer%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/avatarperformanceanalyzer/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/avatarperformanceanalyzer/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/avatarperformanceanalyzer" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/avatarperformanceanalyzer/releases/download/v1.0.0/com.mi-0698.avatarperformanceanalyzer-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/avatarperformanceanalyzer/releases/download/v1.0.0/com.mi-0698.avatarperformanceanalyzer-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="autowritedefaultsdisabler com.mi-0698.autowritedefaultsdisabler  autowritedefaultsdisabler "
+        data-keywords=""
+        data-name="autowritedefaultsdisabler"
+        data-updated="2026-11-28T13:05:02+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AutoWriteDefaultsDisabler</h2>
+            <code class="pkg-id">com.mi-0698.autowritedefaultsdisabler</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fautowritedefaultsdisabler%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/autowritedefaultsdisabler/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/autowritedefaultsdisabler/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/autowritedefaultsdisabler" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/autowritedefaultsdisabler/releases/download/v1.0.0/com.mi-0698.autowritedefaultsdisabler-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/autowritedefaultsdisabler/releases/download/v1.0.0/com.mi-0698.autowritedefaultsdisabler-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="animtester com.mi-0698.animtester  animtester "
+        data-keywords=""
+        data-name="animtester"
+        data-updated="2026-11-28T13:04:32+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AnimTester</h2>
+            <code class="pkg-id">com.mi-0698.animtester</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fanimtester%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/animtester/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/animtester/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/animtester" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/animtester/releases/download/v1.0.0/com.mi-0698.animtester-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/animtester/releases/download/v1.0.0/com.mi-0698.animtester-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="animswap com.mi-0698.animswap  animswap "
+        data-keywords=""
+        data-name="animswap"
+        data-updated="2026-11-28T13:03:07+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>AnimSwap</h2>
+            <code class="pkg-id">com.mi-0698.animswap</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fanimswap%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/animswap/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/animswap/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/animswap" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/animswap/releases/download/v1.0.0/com.mi-0698.animswap-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/animswap/releases/download/v1.0.0/com.mi-0698.animswap-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="animator_parameters com.mi-0698.animator_parameters  animator_parameters "
+        data-keywords=""
+        data-name="animator_parameters"
+        data-updated="2026-11-28T13:02:33+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>Animator_parameters</h2>
+            <code class="pkg-id">com.mi-0698.animator_parameters</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">説明はありません。</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2Fanimator_parameters%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/animator_parameters/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/animator_parameters/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/animator_parameters" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/animator_parameters/releases/download/v1.0.0/com.mi-0698.animator_parameters-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/animator_parameters/releases/download/v1.0.0/com.mi-0698.animator_parameters-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article><article class="pkg-card"
+        data-search="anim_default com.mi-0698.anim_default アニメーターのトランジションの初期設定を変更 anim_default "
+        data-keywords=""
+        data-name="anim_default"
+        data-updated="2026-11-28T13:00:53+00:00"
+        data-releases="1">
+        <div class="pkg-head">
+          <div class="pkg-title-wrap">
+            <h2>Anim_default</h2>
+            <code class="pkg-id">com.mi-0698.anim_default</code>
+          </div>
+          <div class="badges">
+            <span class="badge accent">v1.0.0</span><span class="badge">Unity 2022.3</span><span class="badge">MIT</span>
+          </div>
+        </div>
+        <p class="pkg-desc">アニメーターのトランジションの初期設定を変更</p>
+        
+        <div class="pkg-meta">最終更新: 2026-11-28 ・ リリース数: 1</div>
+        <div class="pkg-actions">
+          <a class="btn primary sm" href="vcc://vpm/addRepo?url=https%3A%2F%2Fmi-0698.github.io%2FAnim_default%2Findex.json">個別 VCC 追加</a><button class="btn secondary sm" type="button" data-copy="https://mi-0698.github.io/Anim_default/index.json" onclick="copyText(this.dataset.copy)">個別URLコピー</button><a class="btn secondary sm" href="https://mi-0698.github.io/Anim_default/" target="_blank" rel="noopener">配布ページ</a><a class="btn secondary sm" href="https://github.com/mi-0698/Anim_default" target="_blank" rel="noopener">GitHub</a><a class="btn secondary sm" href="https://github.com/mi-0698/Anim_default/releases/download/v1.0.0/com.mi-0698.anim_default-1.0.0.zip">最新 ZIP</a>
+        </div>
+        <details class="rel-details">
+          <summary>リリース履歴 (1)</summary>
+          <ul class="ver-list">
+            <li><div class="rel-main"><span class="ver-tag">v1.0.0</span><span class="rel-date">2026-11-28</span></div><a class="dl-link" href="https://github.com/mi-0698/Anim_default/releases/download/v1.0.0/com.mi-0698.anim_default-1.0.0.zip">ZIP</a></li>
+          </ul>
+        </details>
+      </article>
+    </section>
+    <div id="empty-state" class="empty-state">条件に一致するパッケージが見つかりませんでした。</div>
+  </main>
+
+  <div id="toast" class="toast">コピーしました</div>
+
+  <script>
+    (function () {
+      const searchEl = document.getElementById('search-input');
+      const sortEl = document.getElementById('sort-select');
+      const gridEl = document.getElementById('pkg-grid');
+      const countEl = document.getElementById('result-count');
+      const emptyEl = document.getElementById('empty-state');
+      const chipsContainer = document.getElementById('keyword-chips');
+      let activeKw = '';
+
+      function applyFilterAndSort() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const sortBy = sortEl.value;
+        const cards = Array.from(gridEl.querySelectorAll('.pkg-card'));
+
+        cards.sort((a, b) => {
+          if (sortBy === 'name') {
+            return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+          }
+          if (sortBy === 'releases') {
+            return Number(b.dataset.releases || 0) - Number(a.dataset.releases || 0);
+          }
+          return (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+        });
+
+        let visible = 0;
+        for (const card of cards) {
+          gridEl.appendChild(card);
+          const matchText = !q || (card.dataset.search || '').includes(q);
+          const kws = (card.dataset.keywords || '').split(',').filter(Boolean);
+          const matchKw = !activeKw || kws.includes(activeKw);
+          const show = matchText && matchKw;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        }
+        countEl.textContent = '表示中: ' + visible + ' / ' + cards.length + ' パッケージ';
+        emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      searchEl.addEventListener('input', applyFilterAndSort);
+      sortEl.addEventListener('change', applyFilterAndSort);
+
+      if (chipsContainer) {
+        chipsContainer.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.chip');
+          if (!btn) return;
+          activeKw = btn.dataset.kw || '';
+          for (const c of chipsContainer.querySelectorAll('.chip')) {
+            c.classList.toggle('active', c === btn);
+          }
+          applyFilterAndSort();
+        });
+      }
+    })();
+
+    function copyText(txt) {
+      if (!txt) return;
+      navigator.clipboard.writeText(txt).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = 'コピーしました: ' + txt;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
