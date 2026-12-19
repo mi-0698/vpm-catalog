@@ -6,11 +6,28 @@
   "packages": {
     "com.mi-0698.unitydiary": {
       "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.unitydiary",
+          "version": "1.0.1",
+          "displayName": "UnityDiary",
+          "description": "Unity内で日記が書けます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/unitydiary/releases/download/v1.0.1/com.mi-0698.unitydiary-1.0.1.zip",
+          "zipSHA256": "d5f53eb738ae22ec597e9b08cac9acb59c8c309cf98625e1ec1156225003f83f"
+        },
         "1.0.0": {
           "name": "com.mi-0698.unitydiary",
           "version": "1.0.0",
           "displayName": "UnityDiary",
-          "description": "",
+          "description": "Unity内で日記が書けます",
           "unity": "2022.3",
           "license": "MIT",
           "author": {
@@ -27,11 +44,28 @@
     },
     "com.mi-0698.nameoverride": {
       "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.nameoverride",
+          "version": "1.0.1",
+          "displayName": "NameOverride",
+          "description": "アップロード時やプレイモード時に名前を設定した名前に置き換えます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/nameoverride/releases/download/v1.0.1/com.mi-0698.nameoverride-1.0.1.zip",
+          "zipSHA256": "fecd6fab63ea10aba579f7447b7956afb6d9686583b7689bab75932477f7b3d4"
+        },
         "1.0.0": {
           "name": "com.mi-0698.nameoverride",
           "version": "1.0.0",
           "displayName": "NameOverride",
-          "description": "",
+          "description": "アップロード時やプレイモード時に名前を設定した名前に置き換えます",
           "unity": "2022.3",
           "license": "MIT",
           "author": {
@@ -48,11 +82,28 @@
     },
     "com.mi-0698.animationcutter": {
       "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.animationcutter",
+          "version": "1.0.1",
+          "displayName": "AnimationCutter",
+          "description": "アニメーションを切りたい部分でカットできます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animationcutter/releases/download/v1.0.1/com.mi-0698.animationcutter-1.0.1.zip",
+          "zipSHA256": "623f6c1331428a1b130698c4a057158912a5ce2e3b8a63f5e69d0672c99078be"
+        },
         "1.0.0": {
           "name": "com.mi-0698.animationcutter",
           "version": "1.0.0",
           "displayName": "AnimationCutter",
-          "description": "",
+          "description": "アニメーションを切りたい部分でカットできます",
           "unity": "2022.3",
           "license": "MIT",
           "author": {
@@ -69,11 +120,28 @@
     },
     "com.mi-0698.avatarposemaker": {
       "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.avatarposemaker",
+          "version": "1.0.1",
+          "displayName": "AvatarPoseMaker",
+          "description": "アバターのポーズや表情などを作れます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/avatarposemaker/releases/download/v1.0.1/com.mi-0698.avatarposemaker-1.0.1.zip",
+          "zipSHA256": "bfaec81833acb5b1c5549a0437d2ea02f6628857977afdb0189b686dbd277f82"
+        },
         "1.0.0": {
           "name": "com.mi-0698.avatarposemaker",
           "version": "1.0.0",
           "displayName": "AvatarPoseMaker",
-          "description": "",
+          "description": "アバターのポーズや表情などを作れます",
           "unity": "2022.3",
           "license": "MIT",
           "author": {
@@ -90,11 +158,28 @@
     },
     "com.mi-0698.avcleaner": {
       "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.avcleaner",
+          "version": "1.0.1",
+          "displayName": "AvCleaner",
+          "description": "パラメーターに付随するアニメーションや、使用していないパラメーターを整理できます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/avcleaner/releases/download/v1.0.1/com.mi-0698.avcleaner-1.0.1.zip",
+          "zipSHA256": "bacf6961671981fc7ef7e8d00f987c6a7f1788e0e836f059069d22db3a00935d"
+        },
         "1.0.0": {
           "name": "com.mi-0698.avcleaner",
           "version": "1.0.0",
           "displayName": "AvCleaner",
-          "description": "",
+          "description": "パラメーターに付随するアニメーションや、使用していないパラメーターを整理できます",
           "unity": "2022.3",
           "license": "MIT",
           "author": {
@@ -106,6 +191,479 @@
           "vpmDependencies": {},
           "url": "https://github.com/mi-0698/avcleaner/releases/download/v1.0.0/com.mi-0698.avcleaner-1.0.0.zip",
           "zipSHA256": "f0d356fb3d3a825e27d56aec1b9dad24d71cd029158cb894eff4d5b9fdc6f7e3"
+        }
+      }
+    },
+    "com.mi-0698.component_linker": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.component_linker",
+          "version": "1.0.1",
+          "displayName": "Component_Linker",
+          "description": "選択したコンポーネントをタブで開けます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/component_linker/releases/download/v1.0.1/com.mi-0698.component_linker-1.0.1.zip",
+          "zipSHA256": "ef7505bb74545388a2df24a179b05861c3c15bb8ec1bcc8fd896cf76e038f376"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.component_linker",
+          "version": "1.0.0",
+          "displayName": "Component_Linker",
+          "description": "選択したコンポーネントをタブで開けます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/component_linker/releases/download/v1.0.0/com.mi-0698.component_linker-1.0.0.zip",
+          "zipSHA256": "faba69fe44a9a67bc26f903b37321d48634fbf6ed362eaae56224df9a364c719"
+        }
+      }
+    },
+    "com.mi-0698.renamer": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.renamer",
+          "version": "1.0.1",
+          "displayName": "Renamer",
+          "description": "プロジェクトタブで複製したときの(1)を_1に変更します",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/renamer/releases/download/v1.0.1/com.mi-0698.renamer-1.0.1.zip",
+          "zipSHA256": "f5c47511f75e575d0ebdd2df9cd389b77c72dfec6abb20a6b403eb720fca9ddc"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.renamer",
+          "version": "1.0.0",
+          "displayName": "Renamer",
+          "description": "プロジェクトタブで複製したときの(1)を_1に変更します",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/renamer/releases/download/v1.0.0/com.mi-0698.renamer-1.0.0.zip",
+          "zipSHA256": "c77d4dc15f65e6e96e7c17b0339684e7d5600505526e44e930017e453b98b20e"
+        }
+      }
+    },
+    "com.mi-0698.memo": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.memo",
+          "version": "1.0.1",
+          "displayName": "memo",
+          "description": "メモを書けるコンポーネントを追加します",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/memo/releases/download/v1.0.1/com.mi-0698.memo-1.0.1.zip",
+          "zipSHA256": "fc19010681a452eee818a5346a3fc01bf0096fe4d484988c3d6c26727a7459b9"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.memo",
+          "version": "1.0.0",
+          "displayName": "memo",
+          "description": "メモを書けるコンポーネントを追加します",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/memo/releases/download/v1.0.0/com.mi-0698.memo-1.0.0.zip",
+          "zipSHA256": "b36fbcf61aa2514dc6755b670c693c7dc105d3780a2ec18eefd058d1d5467d2c"
+        }
+      }
+    },
+    "com.mi-0698.materialbatchreplacer": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.materialbatchreplacer",
+          "version": "1.0.1",
+          "displayName": "MaterialBatchReplacer",
+          "description": "共通するマテリアルを一括で置き換えれます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/materialbatchreplacer/releases/download/v1.0.1/com.mi-0698.materialbatchreplacer-1.0.1.zip",
+          "zipSHA256": "6c60819bfca20109e35068df38d8876460d1bf04fabb9b986345411eb223884a"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.materialbatchreplacer",
+          "version": "1.0.0",
+          "displayName": "MaterialBatchReplacer",
+          "description": "共通するマテリアルを一括で置き換えれます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/materialbatchreplacer/releases/download/v1.0.0/com.mi-0698.materialbatchreplacer-1.0.0.zip",
+          "zipSHA256": "f53e7b19a4462bee5f87d8625306c3e0938cfaf5bf79aa9a028b718e62889bb4"
+        }
+      }
+    },
+    "com.mi-0698.batchassetrenamer": {
+      "versions": {
+        "1.0.3": {
+          "name": "com.mi-0698.batchassetrenamer",
+          "version": "1.0.3",
+          "displayName": "BatchAssetRenamer",
+          "description": "Unityプロジェクト内にあるアセットの名前を一括で変更できます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.3/com.mi-0698.batchassetrenamer-1.0.3.zip",
+          "zipSHA256": "afa241c601eb77b069700294d18ea33046f9dfc89f50b7d1a7a7221a67628cc7"
+        },
+        "1.0.2": {
+          "name": "com.mi-0698.batchassetrenamer",
+          "version": "1.0.2",
+          "displayName": "BatchAssetRenamer",
+          "description": "Unityプロジェクト内にあるアセットの名前を一括で変更できます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.2/com.mi-0698.batchassetrenamer-1.0.2.zip",
+          "zipSHA256": "e6786214397e76991c27a6a3e41760b6aff8a6b6bc024343ab7eaf202b28c3a1"
+        },
+        "1.0.1": {
+          "name": "com.mi-0698.batchassetrenamer",
+          "version": "1.0.1",
+          "displayName": "BatchAssetRenamer",
+          "description": "Unityプロジェクト内にあるアセットの名前を一括で変更できます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.1/com.mi-0698.batchassetrenamer-1.0.1.zip",
+          "zipSHA256": "094bf13354f141942124a683d37d85e21be5d908c350d406f6439bfee839f67f"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.batchassetrenamer",
+          "version": "1.0.0",
+          "displayName": "BatchAssetRenamer",
+          "description": "Unityプロジェクト内にあるアセットの名前を一括で変更できます",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.0/com.mi-0698.batchassetrenamer-1.0.0.zip",
+          "zipSHA256": "a7bdcf0bda1e803bce215c795c1a314acaea20afbb812612b075354d23c8fa4b"
+        }
+      }
+    },
+    "com.mi-0698.avatarperformanceanalyzer": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.avatarperformanceanalyzer",
+          "version": "1.0.1",
+          "displayName": "AvatarPerformanceAnalyzer",
+          "description": "VRCアバターのVRC上でのパフォーマンスを計算します",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/avatarperformanceanalyzer/releases/download/v1.0.1/com.mi-0698.avatarperformanceanalyzer-1.0.1.zip",
+          "zipSHA256": "6ffc21177a5778cf8ea6b32aca38b1737cbdeab1fb8e0fababeb22d8d78b3b6f"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.avatarperformanceanalyzer",
+          "version": "1.0.0",
+          "displayName": "AvatarPerformanceAnalyzer",
+          "description": "VRCアバターのVRC上でのパフォーマンスを計算します",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/avatarperformanceanalyzer/releases/download/v1.0.0/com.mi-0698.avatarperformanceanalyzer-1.0.0.zip",
+          "zipSHA256": "2d81c3e94d29242f721007aa82762a4e09470ba9c5ccea18b3e2b003da66662f"
+        }
+      }
+    },
+    "com.mi-0698.autowritedefaultsdisabler": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.autowritedefaultsdisabler",
+          "version": "1.0.1",
+          "displayName": "AutoWriteDefaultsDisabler",
+          "description": "アニメーターのWriteDefaultsの初期設定を変更します。",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/autowritedefaultsdisabler/releases/download/v1.0.1/com.mi-0698.autowritedefaultsdisabler-1.0.1.zip",
+          "zipSHA256": "ec657f32d7510edd340ff66304e7d6eb4288e3ed43c19e785c9f9f4721f58756"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.autowritedefaultsdisabler",
+          "version": "1.0.0",
+          "displayName": "AutoWriteDefaultsDisabler",
+          "description": "アニメーターのWriteDefaultsの初期設定を変更します。",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/autowritedefaultsdisabler/releases/download/v1.0.0/com.mi-0698.autowritedefaultsdisabler-1.0.0.zip",
+          "zipSHA256": "7292aefda13d85ad7426379f34188112a64e243b02b8abea1ab02f005001733d"
+        }
+      }
+    },
+    "com.mi-0698.animtester": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.animtester",
+          "version": "1.0.1",
+          "displayName": "AnimTester",
+          "description": "アニメーションの遷移をプレイモードに入らずに確認",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animtester/releases/download/v1.0.1/com.mi-0698.animtester-1.0.1.zip",
+          "zipSHA256": "bd9e0bd94983351441e028f7149a484a42ba3965ece4cd6f85ac5e13c138006e"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.animtester",
+          "version": "1.0.0",
+          "displayName": "AnimTester",
+          "description": "アニメーションの遷移をプレイモードに入らずに確認",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animtester/releases/download/v1.0.0/com.mi-0698.animtester-1.0.0.zip",
+          "zipSHA256": "33a980c4de26a86a80dbae687b8dbccb9826b6916bbfef89a2f98f86ce0d12f4"
+        }
+      }
+    },
+    "com.mi-0698.anim_default": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.anim_default",
+          "version": "1.0.1",
+          "displayName": "Anim_default",
+          "description": "アニメーターのトランジションの初期設定を変更",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/Anim_default/releases/download/v1.0.1/com.mi-0698.anim_default-1.0.1.zip",
+          "zipSHA256": "0fc7a3587274c9f403400ee2ab1242d2b32e9148ed8c23b3346b993b90862bc9"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.anim_default",
+          "version": "1.0.0",
+          "displayName": "Anim_default",
+          "description": "アニメーターのトランジションの初期設定を変更",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/Anim_default/releases/download/v1.0.0/com.mi-0698.anim_default-1.0.0.zip",
+          "zipSHA256": "9cf7c1146ede8c63addd2c6d335345e8b6e118170e1f8a8c2506c4d02bf57544"
+        }
+      }
+    },
+    "com.mi-0698.penetration_prevention_tool": {
+      "versions": {
+        "1.0.0": {
+          "name": "com.mi-0698.penetration_prevention_tool",
+          "version": "1.0.0",
+          "displayName": "Penetration_Prevention_Tool",
+          "description": "PhysBoneの貫通対策をするツール",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/penetration_prevention_tool/releases/download/v1.0.0/com.mi-0698.penetration_prevention_tool-1.0.0.zip",
+          "zipSHA256": "c96437b6f7c8c88992deb7c9a4de11e55f7d02a802b9f689f0bedc7abec5f06b"
+        }
+      }
+    },
+    "com.mi-0698.animswap": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.animswap",
+          "version": "1.0.1",
+          "displayName": "AnimSwap",
+          "description": "アニメーションが参照するオブジェクトのパスを、指定した別のオブジェクトのパスへ一括置換できます。",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animswap/releases/download/v1.0.1/com.mi-0698.animswap-1.0.1.zip",
+          "zipSHA256": "6ca0ae3befd95a27a43208f8dc897b1b917e9fb55fccfebdf6976d7530234e35"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.animswap",
+          "version": "1.0.0",
+          "displayName": "AnimSwap",
+          "description": "アニメーションが参照するオブジェクトのパスを、指定した別のオブジェクトのパスへ一括置換できます。",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animswap/releases/download/v1.0.0/com.mi-0698.animswap-1.0.0.zip",
+          "zipSHA256": "09400e6bf3ad8aacba4df80adc61358bc500de7f9496224b98e9cb7383801d57"
+        }
+      }
+    },
+    "com.mi-0698.animator_parameters": {
+      "versions": {
+        "1.0.1": {
+          "name": "com.mi-0698.animator_parameters",
+          "version": "1.0.1",
+          "displayName": "Animator_parameters",
+          "description": "AnimatorParameterとExParameterを比較し、名称間違いや追加し忘れなどを減らします。",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animator_parameters/releases/download/v1.0.1/com.mi-0698.animator_parameters-1.0.1.zip",
+          "zipSHA256": "18d47ff08e5f217dc1e3337e19ffd44fde8719181c1fa1115734ccdb90ff9ecc"
+        },
+        "1.0.0": {
+          "name": "com.mi-0698.animator_parameters",
+          "version": "1.0.0",
+          "displayName": "Animator_parameters",
+          "description": "AnimatorParameterとExParameterを比較し、名称間違いや追加し忘れなどを減らします。",
+          "unity": "2022.3",
+          "license": "MIT",
+          "author": {
+            "name": "mi00",
+            "url": "https://github.com/mi-0698"
+          },
+          "keywords": [],
+          "dependencies": {},
+          "vpmDependencies": {},
+          "url": "https://github.com/mi-0698/animator_parameters/releases/download/v1.0.0/com.mi-0698.animator_parameters-1.0.0.zip",
+          "zipSHA256": "4a8da6d498161d3f200b8f9da2ccfb4fb6459204e07786084bbda51cd2bd8bec"
         }
       }
     },
@@ -127,237 +685,6 @@
           "vpmDependencies": {},
           "url": "https://github.com/mi-0698/tooldock_manager/releases/download/v1.0.0/com.mi-0698.tooldock_manager-1.0.0.zip",
           "zipSHA256": "a8b076a3fcb530b2f48734afd1dfbb24080ee7da094e9dac0ed2cb5dd60af2b7"
-        }
-      }
-    },
-    "com.mi-0698.component_linker": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.component_linker",
-          "version": "1.0.0",
-          "displayName": "Component_Linker",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/component_linker/releases/download/v1.0.0/com.mi-0698.component_linker-1.0.0.zip",
-          "zipSHA256": "faba69fe44a9a67bc26f903b37321d48634fbf6ed362eaae56224df9a364c719"
-        }
-      }
-    },
-    "com.mi-0698.renamer": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.renamer",
-          "version": "1.0.0",
-          "displayName": "Renamer",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/renamer/releases/download/v1.0.0/com.mi-0698.renamer-1.0.0.zip",
-          "zipSHA256": "c77d4dc15f65e6e96e7c17b0339684e7d5600505526e44e930017e453b98b20e"
-        }
-      }
-    },
-    "com.mi-0698.memo": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.memo",
-          "version": "1.0.0",
-          "displayName": "memo",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/memo/releases/download/v1.0.0/com.mi-0698.memo-1.0.0.zip",
-          "zipSHA256": "b36fbcf61aa2514dc6755b670c693c7dc105d3780a2ec18eefd058d1d5467d2c"
-        }
-      }
-    },
-    "com.mi-0698.materialbatchreplacer": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.materialbatchreplacer",
-          "version": "1.0.0",
-          "displayName": "MaterialBatchReplacer",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/materialbatchreplacer/releases/download/v1.0.0/com.mi-0698.materialbatchreplacer-1.0.0.zip",
-          "zipSHA256": "f53e7b19a4462bee5f87d8625306c3e0938cfaf5bf79aa9a028b718e62889bb4"
-        }
-      }
-    },
-    "com.mi-0698.batchassetrenamer": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.batchassetrenamer",
-          "version": "1.0.0",
-          "displayName": "BatchAssetRenamer",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/batchassetrenamer/releases/download/v1.0.0/com.mi-0698.batchassetrenamer-1.0.0.zip",
-          "zipSHA256": "a7bdcf0bda1e803bce215c795c1a314acaea20afbb812612b075354d23c8fa4b"
-        }
-      }
-    },
-    "com.mi-0698.avatarperformanceanalyzer": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.avatarperformanceanalyzer",
-          "version": "1.0.0",
-          "displayName": "AvatarPerformanceAnalyzer",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/avatarperformanceanalyzer/releases/download/v1.0.0/com.mi-0698.avatarperformanceanalyzer-1.0.0.zip",
-          "zipSHA256": "2d81c3e94d29242f721007aa82762a4e09470ba9c5ccea18b3e2b003da66662f"
-        }
-      }
-    },
-    "com.mi-0698.autowritedefaultsdisabler": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.autowritedefaultsdisabler",
-          "version": "1.0.0",
-          "displayName": "AutoWriteDefaultsDisabler",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/autowritedefaultsdisabler/releases/download/v1.0.0/com.mi-0698.autowritedefaultsdisabler-1.0.0.zip",
-          "zipSHA256": "7292aefda13d85ad7426379f34188112a64e243b02b8abea1ab02f005001733d"
-        }
-      }
-    },
-    "com.mi-0698.animtester": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.animtester",
-          "version": "1.0.0",
-          "displayName": "AnimTester",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/animtester/releases/download/v1.0.0/com.mi-0698.animtester-1.0.0.zip",
-          "zipSHA256": "33a980c4de26a86a80dbae687b8dbccb9826b6916bbfef89a2f98f86ce0d12f4"
-        }
-      }
-    },
-    "com.mi-0698.animswap": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.animswap",
-          "version": "1.0.0",
-          "displayName": "AnimSwap",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/animswap/releases/download/v1.0.0/com.mi-0698.animswap-1.0.0.zip",
-          "zipSHA256": "09400e6bf3ad8aacba4df80adc61358bc500de7f9496224b98e9cb7383801d57"
-        }
-      }
-    },
-    "com.mi-0698.animator_parameters": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.animator_parameters",
-          "version": "1.0.0",
-          "displayName": "Animator_parameters",
-          "description": "",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/animator_parameters/releases/download/v1.0.0/com.mi-0698.animator_parameters-1.0.0.zip",
-          "zipSHA256": "4a8da6d498161d3f200b8f9da2ccfb4fb6459204e07786084bbda51cd2bd8bec"
-        }
-      }
-    },
-    "com.mi-0698.anim_default": {
-      "versions": {
-        "1.0.0": {
-          "name": "com.mi-0698.anim_default",
-          "version": "1.0.0",
-          "displayName": "Anim_default",
-          "description": "アニメーターのトランジションの初期設定を変更",
-          "unity": "2022.3",
-          "license": "MIT",
-          "author": {
-            "name": "mi00",
-            "url": "https://github.com/mi-0698"
-          },
-          "keywords": [],
-          "dependencies": {},
-          "vpmDependencies": {},
-          "url": "https://github.com/mi-0698/Anim_default/releases/download/v1.0.0/com.mi-0698.anim_default-1.0.0.zip",
-          "zipSHA256": "9cf7c1146ede8c63addd2c6d335345e8b6e118170e1f8a8c2506c4d02bf57544"
         }
       }
     }
